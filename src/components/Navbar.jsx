@@ -12,7 +12,7 @@ import {
 } from '@chakra-ui/react';
 
 function Navbar() {
-  const { toggleColorMode } = useColorMode();
+  const { colorMode, toggleColorMode } = useColorMode();
   return (
     <Flex
       direction="row"
@@ -38,10 +38,17 @@ function Navbar() {
       </HStack>
 
       <Stack direction="row" align="center" spacing="20px">
-        <Button colorScheme="yellow" size={['sm', 'md', 'lg']}>
-          <NavLink to="/about">About</NavLink>
+        <Button
+          as={NavLink}
+          to="/about"
+          colorScheme="yellow"
+          size={['sm', 'md', 'lg']}
+        >
+          About
         </Button>
         <Switch
+          aria-label="Toggle dark mode"
+          isChecked={colorMode === 'dark'}
           onChange={toggleColorMode}
           colorScheme="yellow"
           size={['sm', 'md', 'lg']}
