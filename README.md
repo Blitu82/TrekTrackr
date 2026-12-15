@@ -13,8 +13,8 @@ Travel app for planning and managing itineraries when visiting a new city. Stops
 <!-- TODO: keep only what the app really does -->
 - Browse and manage itineraries (stops with name, address and coordinates)
 - Tag each stop with activities (cultural, culinary, adventure, historical tour, photography...)
-- Interactive map showing the stops *(confirm)*
-- Create / edit / delete itineraries and activities *(confirm)*
+- Interactive map showing the stops 
+- Create / edit / delete itineraries and activities 
 
 ## Tech stack
 
@@ -22,7 +22,7 @@ Travel app for planning and managing itineraries when visiting a new city. Stops
 |---|---|
 | Frontend | React + Vite |
 | UI components | [Chakra UI](https://chakra-ui.com/) |
-| Maps | [Mapbox](https://www.mapbox.com/) *(state which library: Mapbox GL JS / react-map-gl / Geocoding API...)* |
+| Maps | [Mapbox](https://www.mapbox.com/) (Mapbox GL JS / react-map-gl / Geocoding API...) |
 | Backend | [json-server](https://github.com/Blitu82/json-server-backend) REST API |
 | Hosting | Netlify (frontend) |
 
@@ -89,13 +89,6 @@ Having problems? See the **[troubleshooting guide](docs/TROUBLESHOOTING.md)**.
 ├── vite.config.js
 └── package.json
 ```
-
-## Decisions and lessons learned
-
-<!-- TODO: 3-4 honest bullets, e.g.
-- Why Chakra UI, why json-server for a prototype
-- A bug you debugged (e.g. markers appearing in the wrong place because of lat/lng order) and how you found it
-- What you would change for production (auth, database, tests, accessibility) -->
 
 ## Roadmap
 
