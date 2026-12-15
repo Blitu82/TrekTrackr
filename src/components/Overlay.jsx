@@ -14,6 +14,29 @@ import {
   Button,
 } from '@chakra-ui/react';
 
+const ACTIVITIES = [
+  'cultural',
+  'sport',
+  'culinary',
+  'adventure',
+  'historical tour',
+  'nature walk',
+  'shopping',
+  'photography',
+  'sightseeing',
+  'boat tour',
+  'music concert',
+  'local festivals',
+  'museum visit',
+  'outdoor picnic',
+  'wine tasting',
+  'art gallery visit',
+  'yoga session',
+  'cycling tour',
+  'cooking class',
+  'gardening workshop',
+];
+
 // From https://chakra-ui.com/docs/components/modal/usage
 function Overlay({
   location,
@@ -32,7 +55,9 @@ function Overlay({
   };
 
   const handleAddActivity = () => {
+    if (!selectedActivity) return; // nothing selected, nothing to add
     postActivity(location.properties.id, selectedActivity);
+    setSelectedActivity('');
     onClose();
   };
 
@@ -62,26 +87,9 @@ function Overlay({
                 value={selectedActivity}
                 onChange={handleActivityChange}
               >
-                <option>cultural</option>
-                <option>sport</option>
-                <option>culinary</option>
-                <option>adventure</option>
-                <option>historial tour</option>
-                <option>nature walk</option>
-                <option>shopping</option>
-                <option>photography</option>
-                <option>sightseeing</option>
-                <option>boat tour</option>
-                <option>music concert</option>
-                <option>local festivals</option>
-                <option>museum visit</option>
-                <option>outdoor picnic</option>
-                <option>wine tasting</option>
-                <option>art gallery visit</option>
-                <option>yoga session</option>
-                <option>cycling tour</option>
-                <option>cooking class</option>
-                <option>gardening workshop</option>
+                {ACTIVITIES.map(option => (
+                  <option key={option}>{option}</option>
+                ))}
               </Select>
             </FormControl>
             {locationActivities.map(act => (
@@ -102,7 +110,11 @@ function Overlay({
             <Button variant="ghost" mr={3} onClick={onClose}>
               Close
             </Button>
-            <Button colorScheme="blue" onClick={handleAddActivity}>
+            <Button
+              colorScheme="blue"
+              onClick={handleAddActivity}
+              isDisabled={!selectedActivity}
+            >
               Add
             </Button>
           </ModalFooter>

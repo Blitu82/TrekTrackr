@@ -10,15 +10,15 @@ function ErrorPage() {
       <Text as="b" fontSize="3xl" p="5px">
         Back to the main page, you must{' '}
         <Button
+          as={NavLink}
+          to="/"
           colorScheme="yellow"
           fontWeight="bold"
           fontSize="30px"
           size="md"
           pb="8px"
         >
-          <NavLink to="/" size="3xl">
-            go
-          </NavLink>
+          go
         </Button>
       </Text>
     </Box>
