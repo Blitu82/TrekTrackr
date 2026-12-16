@@ -70,20 +70,6 @@ Having problems? See the **[troubleshooting guide](docs/TROUBLESHOOTING.md)**.
 2. Add `VITE_MAPBOX_KEY` (and `VITE_API_URL` only if you host your own backend over **https**) under *Site configuration → Environment variables*, then redeploy.
 3. `public/_redirects` makes direct links such as `/about` work.
 
-## Design notes
-
-- **The map is created once.** Locations, route and map style are updated through `setData` and `setStyle`, not by re-creating the map. Re-creating it on every change resets the user's view, causes flicker and, because each `new mapboxgl.Map()` counts as a map load, increases usage. See [docs/CASE_STUDY_map_reinitialisation.md](docs/CASE_STUDY_map_reinitialisation.md).
-- **Safe popups.** Popup content is built with DOM nodes and `textContent`, not HTML strings, so place names cannot inject markup.
-- **Request cancellation.** Route requests are aborted when the stops change, so an old response never overwrites a newer one.
-- **Directions limit.** The Directions API accepts up to 25 coordinates per request; the app warns the user instead of failing silently.
-
-## Roadmap
-
-- [ ] Tests for the main components
-- [ ] User accounts and saved trips
-- [ ] Choose travel mode (walking, cycling, driving)
-- [ ] Replace json-server with a real database
-
 ## Contributors
 
 Estanislau Mendes · [GitHub](https://github.com/estanislaumendes) · [LinkedIn](https://www.linkedin.com/in/estanislau-mendes)
