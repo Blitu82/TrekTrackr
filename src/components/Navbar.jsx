@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import imgUrl from '../assets/logo_example.png';
+import AboutModal from './AboutModal';
 import {
   Flex,
   HStack,
@@ -9,10 +10,12 @@ import {
   Stack,
   Button,
   useColorMode,
+  useDisclosure,
 } from '@chakra-ui/react';
 
 function Navbar() {
   const { colorMode, toggleColorMode } = useColorMode();
+  const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <Flex
       direction="row"
@@ -38,12 +41,7 @@ function Navbar() {
       </HStack>
 
       <Stack direction="row" align="center" spacing="20px">
-        <Button
-          as={NavLink}
-          to="/about"
-          colorScheme="yellow"
-          size={['sm', 'md', 'lg']}
-        >
+        <Button onClick={onOpen} colorScheme="yellow" size={['sm', 'md', 'lg']}>
           About
         </Button>
         <Switch
@@ -54,6 +52,7 @@ function Navbar() {
           size={['sm', 'md', 'lg']}
         ></Switch>
       </Stack>
+      <AboutModal isOpen={isOpen} onClose={onClose} />
     </Flex>
   );
 }

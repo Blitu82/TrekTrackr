@@ -264,6 +264,17 @@ function Map({ geoJson, getGeoJson, getActivity }) {
         if (error.name !== 'AbortError') {
           console.error('There was a problem fetching the route', error);
           setRoute(EMPTY_COLLECTION);
+          if (!toast.isActive('route-error')) {
+            toast({
+              id: 'route-error',
+              title: 'No walking route found',
+              description:
+                'Some stops may be too far apart or not reachable on foot. Try deleting the one that is far away.',
+              status: 'warning',
+              duration: 6000,
+              isClosable: true,
+            });
+          }
         }
       });
 

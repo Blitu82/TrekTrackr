@@ -164,7 +164,7 @@ function App() {
             </Flex>
           }
         />
-        <Route path="/about" element={<About />} />
+        <Route path="/about" element={<About showBack />} />
         <Route path="*" element={<ErrorPage />} />
       </Routes>
     </>
